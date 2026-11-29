@@ -1,0 +1,722 @@
+@import "tailwindcss";
+
+/*
+ * Tokens mirror the Pencil variables (design/defiendelo-flujo.pen, board "Sistema visual"): warm paper
+ * instead of glaring white, blue ballpoint, terracotta pen instead of alarm red, honey highlighter.
+ * Every text/background pair keeps at least 4.5:1 contrast.
+ */
+:root {
+  --ink-900: #141b34;
+  --ink-600: #4f5568;
+  --ink-200: #e2ddd1;
+  --ink-100: #eeebe3;
+  --paper: #f6f4ee;
+  --blue-700: #1b2f8f;
+  --blue-600: #2340b8;
+  --blue-100: #e7ecfb;
+  --red-600: #b8461f;
+  --red-100: #fbe9df;
+  --yellow-300: #e9b949;
+  --yellow-100: #fbf0d4;
+  --green-700: #187a4c;
+  --green-100: #dcf0e3;
+
+  --color-bg-page: var(--paper);
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: var(--ink-100);
+  --color-bg-brand: var(--blue-600);
+  --color-bg-brand-strong: var(--blue-700);
+  --color-bg-brand-subtle: var(--blue-100);
+  --color-bg-danger: var(--red-600);
+  --color-bg-danger-subtle: var(--red-100);
+  --color-bg-highlight: var(--yellow-300);
+  --color-bg-highlight-subtle: var(--yellow-100);
+  --color-bg-success: var(--green-700);
+  --color-bg-success-subtle: var(--green-100);
+  --color-bg-inverse: var(--ink-900);
+  --color-text-primary: var(--ink-900);
+  --color-text-secondary: var(--ink-600);
+  --color-text-brand: var(--blue-600);
+  --color-text-danger: var(--red-600);
+  --color-text-success: var(--green-700);
+  --color-border-default: var(--ink-200);
+  --color-border-strong: var(--ink-900);
+  --color-grid-line: var(--ink-200);
+
+  /* Shapes: 8 for chips and small tags, 12 for fields, 16 for cards, pills for buttons. */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  /* Hairline cards: a 1px rule does the separating, the shadow only lifts. */
+  --shadow-card: 0 1px 2px rgb(20 27 52 / 0.04), 0 8px 24px -12px rgb(20 27 52 / 0.12);
+}
+
+@theme inline {
+  --color-page: var(--color-bg-page);
+  --color-surface: var(--color-bg-surface);
+  --color-subtle: var(--color-bg-subtle);
+  --color-brand: var(--color-bg-brand);
+  --color-brand-subtle: var(--color-bg-brand-subtle);
+  --color-danger-subtle: var(--color-bg-danger-subtle);
+  --color-highlight: var(--color-bg-highlight);
+  --color-highlight-subtle: var(--color-bg-highlight-subtle);
+  --color-success-subtle: var(--color-bg-success-subtle);
+  --color-success-fill: var(--color-bg-success);
+  --color-brand-strong: var(--color-bg-brand-strong);
+  --color-inverse: var(--color-bg-inverse);
+  --color-ink: var(--color-text-primary);
+  --color-graphite: var(--color-text-secondary);
+  --color-brand-text: var(--color-text-brand);
+  --color-pen: var(--color-text-danger);
+  --color-success: var(--color-text-success);
+  --color-rule: var(--color-border-default);
+  --color-ink-soft: var(--color-bg-subtle);
+  --color-pen-soft: var(--color-bg-danger-subtle);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-note: var(--font-note);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--color-bg-page);
+}
+
+body {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Codes, grades and counters: same family, tabular digits. */
+.font-mono,
+code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  color: var(--color-text-primary);
+}
+
+/* Type scale: Display/XL, Heading/H2, Heading/H3, Stat (Figma text styles). */
+h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4rem);
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.75rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.stat-value {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 3rem;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* Uppercase micro-label above a value ("TU NOTA", "LA IA SUGIERE"); never below 14px for readability. */
+.eyebrow {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* The big step counter of the written defense: "02 /04". */
+.counter {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+.container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-page {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+/* Squared-notebook paper: the page's one signature texture. */
+.grid-paper {
+  background-color: var(--color-bg-surface);
+  background-image:
+    linear-gradient(to right, rgb(226 221 209 / 0.7) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(226 221 209 / 0.7) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Lined sheet with the red margin, for the student's answer. */
+.ruled {
+  background-color: var(--color-bg-surface);
+  background-image:
+    linear-gradient(to right, transparent 35px, rgb(184 70 31 / 0.5) 35px, rgb(184 70 31 / 0.5) 37px, transparent 37px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--color-grid-line) 31px, var(--color-grid-line) 32px);
+  background-attachment: local;
+  line-height: 32px;
+  padding: 0 1rem 0 3rem;
+}
+
+.card {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.app-bar {
+  background: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+textarea,
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+select {
+  width: 100%;
+  min-height: 3rem;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  color: var(--color-text-primary);
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+/* Native date pickers follow the light theme and the brand accent. */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+  color-scheme: light;
+  accent-color: var(--color-bg-brand);
+}
+
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+textarea:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="datetime-local"]:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-bg-brand);
+  outline-offset: 2px;
+}
+
+/* An active field gets the only 2px border on the page. */
+textarea:focus,
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--color-bg-brand);
+  box-shadow: inset 0 0 0 1px var(--color-bg-brand);
+}
+
+/* Buttons: Primary for the one main action, Secondary for alternatives, Quiet for links. */
+.btn,
+.btn-secondary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.btn:active:not(:disabled),
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn {
+  background: var(--color-bg-brand);
+  color: white;
+  /* Same height as the bordered secondary button when they sit side by side. */
+  border: 2px solid transparent;
+}
+
+/* Smaller button for actions inside lists and rows. */
+.btn-sm {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+}
+
+/* Square icon-only button; give it an aria-label. */
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.btn-icon:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+}
+
+.btn-icon:disabled,
+.btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:hover {
+  background: var(--color-bg-brand-strong);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.btn-secondary,
+.btn-outline {
+  background: var(--color-bg-surface);
+  color: var(--color-text-brand);
+  border: 2px solid var(--color-bg-brand);
+}
+
+/* White button on a full-bleed color moment (sent, your turn). */
+.btn-inverse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  background: white;
+  color: var(--color-text-primary);
+  border: 2px solid white;
+}
+
+.btn-secondary:hover,
+.btn-outline:hover {
+  background: var(--color-bg-brand-subtle);
+}
+
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text-brand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chip-neutral {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.chip-brand {
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+}
+
+.chip-danger {
+  background: var(--color-bg-danger-subtle);
+  color: var(--color-text-danger);
+}
+
+.chip-success {
+  background: var(--color-bg-success-subtle);
+  color: var(--color-text-success);
+}
+
+.chip-highlight {
+  background: var(--color-bg-highlight-subtle);
+  color: var(--color-text-primary);
+}
+
+/* Status dot inside a chip: color plus text, never color alone. */
+.chip-dot::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.chip-highlight.chip-dot::before {
+  background: var(--color-bg-highlight);
+}
+
+/* Fixed bottom action bar on phones (submit, next question). */
+.bottom-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-default);
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+/* Short, calm entrance for content that just arrived; disabled with reduced motion below. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 220ms ease-out both;
+}
+
+/* Toggle used to filter a list; pressed state is filled brand blue. */
+.filter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.filter:hover {
+  border-color: var(--color-bg-brand);
+}
+
+.filter[aria-pressed="true"] {
+  background: var(--color-bg-brand);
+  border-color: var(--color-bg-brand);
+  color: white;
+}
+
+/* Teacher's handwritten red-pen remark. Decorative: the same fact is always stated in text nearby. */
+.note {
+  font-family: var(--font-note), cursive;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--color-text-danger);
+}
+
+.pen-mark {
+  color: var(--color-text-danger);
+  text-decoration: underline wavy var(--color-text-danger);
+  text-underline-offset: 4px;
+}
+
+.file-drop {
+  border: 2px dashed var(--color-bg-brand);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-brand-subtle);
+}
+
+.drop-active {
+  background: #d6def8;
+  border-style: solid;
+}
+
+/* The file input is visually hidden; its label is the visible control, so focus shows there. */
+.drop:has(input:focus-visible) .btn-secondary {
+  outline: 3px solid var(--color-bg-brand);
+  outline-offset: 2px;
+}
+
+.waiting {
+  border-left: 4px solid var(--color-bg-brand);
+  padding-left: 1rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--color-bg-inverse);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Progress through a flow: Done shows a check, Current is filled blue, Upcoming is muted. */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+.steps > li > a,
+.steps > li > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  color: var(--color-text-secondary);
+}
+
+.steps .step-number {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.steps .step-done .step-number {
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+}
+
+.steps [aria-current="step"] {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.steps [aria-current="step"] .step-number,
+.steps .step-filled .step-number {
+  background: var(--color-bg-brand);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Printing a task sheet: the sheet is copied into #print-root and everything else is left off the page. */
+#print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  /* Sizes are in rem, so a smaller root scales the whole sheet to print size (body ≈ 9pt). */
+  html.printing-sheet {
+    font-size: 11px;
+  }
+
+  .sheet-doc,
+  .sheet-doc p,
+  .sheet-doc span {
+    line-height: 1.4;
+  }
+
+  .sheet-doc {
+    border-radius: 0;
+  }
+
+  .sheet-doc > header,
+  .sheet-doc > div,
+  .sheet-doc > footer {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .sheet-doc > header {
+    gap: 0.4rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .sheet-doc > div {
+    gap: 0.8rem;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .sheet-doc > footer {
+    padding-top: 0.4rem;
+    padding-bottom: 0;
+  }
+
+  /* The screen reading width wastes paper. */
+  .sheet-doc .prose-measure {
+    max-width: none;
+  }
+
+  /* Callouts (central question, notes, AI policy). */
+  .sheet-doc > div > div[class*="rounded"] {
+    gap: 0.2rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  /* Icons are drawn at a fixed 20px; on paper they follow the text size. */
+  .sheet-doc svg[width="20"] {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .sheet-doc .sheet-steps {
+    gap: 0.6rem;
+  }
+
+  .sheet-doc .sheet-steps > li {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .sheet-doc .sheet-steps > li > span:first-child {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.95rem;
+  }
+
+  .sheet-doc .sheet-steps > li > div {
+    padding-top: 0.2rem;
+  }
+
+  /* Rubric as a compact table: rows with a divider instead of separate cards. */
+  .sheet-doc section ul {
+    gap: 0;
+  }
+
+  .sheet-doc section li {
+    border: 0;
+    border-bottom: 1px solid var(--color-border-default);
+    border-radius: 0;
+    padding: 0.4rem 0;
+  }
+
+  html.printing-sheet body > :not(#print-root) {
+    display: none !important;
+  }
+
+  html.printing-sheet #print-root {
+    display: block;
+  }
+
+  html.printing-sheet,
+  html.printing-sheet body {
+    background: white;
+  }
+
+  .sheet-doc {
+    border: 0;
+  }
+
+  .sheet-doc li {
+    break-inside: avoid;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
